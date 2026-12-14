@@ -1,52 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-<style>
-    table { width: 600px; }
-</style>
-<body>
-    <h1>게시판</h1>
-    <table>
-        <tr>
-            <th>글번호</th>
-            <th>작성자</th>
-            <th>제 목</th>
-            <th>작성일</th>
-            <th>조회</th>
-        </tr>
-        <% for(let i=0; i<rows.length; i++) { 
-            let row = rows[i]; 
+<body class="board-page">
+    <main class="board-card">
+        <div class="board-header">
+            <div class="title-area">
+                <h1><span class="title-heart" aria-hidden="true">♡</span> 게시판 <span class="small-hearts" aria-hidden="true">♡<sup>♡</sup></span></h1>
+                <div class="ribbon-line" aria-hidden="true"></div>
+                <p class="welcome-text"><%= name %>님, 환영합니다!</p>
+                <div class="action-row">
+                    <form action="/users/logout" method="post">
+                        <button type="submit" class="pink-btn"><span aria-hidden="true">↪</span> 로그아웃</button>
+                    </form>
+                    <button type="button" class="pink-btn" onclick="location.href='/board/write'"><span aria-hidden="true">✎</span> 글쓰기</button>
+                </div>
+            </div>
+            <div class="kitty-box">
+                <img src="/charmmy.png" alt="핑크 리본을 단 하얀 고양이">
+                <span class="kitty-heart heart-one" aria-hidden="true">♡</span>
+                <span class="kitty-heart heart-two" aria-hidden="true">♡</span>
+            </div>
+        </div>
+
+        <form action="/board/list" method="get" class="search-row">
+            <div class="search-field">
+                <input type="text" name="keyword" value="<%= keyword %>" placeholder="제목 검색" aria-label="제목 검색">
+            </div>
+            <input type="submit" value="검색" class="pink-btn search-btn">
+            <a href="/board/list" class="all-link">전체보기</a>
+        </form>
+
+        <p class="count-text">전체 게시글: <%= totalCount %>개</p>
+        <div class="table-scroll">
+            <table class="board-table">
+                <tr>
+                    <th>글번호</th>
+                    <th>작성자</th>
+                    <th>제 목</th>
+                    <th>작성일</th>
+                    <th>조회</th>
+                </tr>
+                <% for(let i=0; i<rows.length; i++) { 
+                    let row = rows[i]; 
+                %>
+                <tr>
+                    <td><%= row.idx %></td>
+                    <td><%= row.userid %></td>
+                    <td><a href="/board/view/<%= row.idx %>?page=<%= page %>&amp;keyword=<%= encodeURIComponent(keyword) %>" class="title-link"><%= row.title %></a></td>
+                    <td><%= row.reg_date %></td>
+                    <td><%= row.hit %></td>
+                </tr>
+                <% } %>
+                <% if(rows.length == 0) { %>
+                    <tr><td colspan="5">게시글이 없습니다.</td></tr>
+                <% } %>
+            </table>
+        </div>
+        <%
+           let prev = Number(page)-1;
+           let next = Number(page)+1;
         %>
-        <tr>
-            <td><%= row.idx %></td>
-            <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
-            <td><%= row.reg_date %></td>
-            <td><%= row.hit %></td>
-        </tr>
-        <% } %>
-    </table>
-    <%
-   let prev = Number(page)-1;
-   let next = Number(page)+1;
-%>
-<table>
-    <tr>
-        <td width="33%">
-            <% if(prev >= 0) { %>
-                <a href="/board/list/<%= prev %>">[이전]</a>
-            <% } %>
-        </td>
-        <td width="33%">
-            <% if(next < totalPage) { %>
-                <a href="/board/list/<%= next %>">[다음]</a>
-            <% } %>
-        </td>
-    </tr>
-</table>
+        <div class="page-row">
+            <div class="page-left">
+                <% if(prev >= 0) { %>
+                    <a href="/board/list/<%= prev %>?keyword=<%= encodeURIComponent(keyword) %>">[이전]</a>
+                <% } %>
+            </div>
+            <div class="page-center"><%= totalPage == 0 ? 0 : Number(page)+1 %> / <%= totalPage %></div>
+            <div class="page-right">
+                <% if(next < totalPage) { %>
+                    <a href="/board/list/<%= next %>?keyword=<%= encodeURIComponent(keyword) %>">[다음]</a>
+                <% } %>
+            </div>
+        </div>
+        <div class="ribbon-line footer-line" aria-hidden="true"></div>
+        <p class="footer-text"><span aria-hidden="true">♡</span> Have a lovely day <span aria-hidden="true">♡</span></p>
+    </main>
 </body>
 </html>

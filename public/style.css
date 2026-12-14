@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Gowun+Dodum&family=Jua&display=swap');
+
+/* 공통 색상과 리본 그림 */
+:root {
+    --ink: #80485e;
+    --rose: #c34377;
+    --paper: #fff5f9;
+    --ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 65'%3E%3Cg fill='%23fff5f9' stroke='%23e78eaf' stroke-width='4.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M49 29 C32 12 7 4 7 20 C7 35 28 39 49 29Z M51 29 C68 12 93 4 93 20 C93 35 72 39 51 29Z'/%3E%3Cpath d='M47 31 Q39 48 23 55 M53 31 Q62 48 78 55' fill='none'/%3E%3Crect x='45' y='24' width='10' height='11' rx='4' fill='%23efabc3'/%3E%3C/g%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #fbe1eb url('/charmmy-bg.png') center / 100% 100% no-repeat fixed; }
+body { margin: 0; color: var(--ink); font: 16px/1.5 'Gowun Dodum', '맑은 고딕', sans-serif; }
+button, input, textarea { font: inherit; }
+a { color: var(--rose); }
+a:hover { color: #9f2e5b; }
+button, input[type="submit"], input[type="reset"] {
+    background: linear-gradient(#ed9cbb, #d56894);
+    color: white; border: 1px solid #d3779c; border-radius: 14px;
+    padding: 10px 22px; cursor: pointer; font-weight: 700;
+    box-shadow: inset 0 1px 2px #ffffff99, 0 2px 4px #bc648529;
+}
+button:hover, input[type="submit"]:hover { background: linear-gradient(#e984ac, #c34f7e); }
+input[type="reset"] { background: #fce1ec; color: #a94870; }
+input[type="text"], input[type="password"], input[type="email"], textarea {
+    border: 1.5px solid #dcb5c8; background: #fff; border-radius: 12px;
+    color: var(--ink); padding: 10px 14px; min-width: 0; max-width: 100%;
+}
+input:focus, textarea:focus { outline: 2px solid #e8a3be; outline-offset: 1px; }
+input[readonly] { background: #f9e9f0; }
+textarea { width: 100%; resize: vertical; }
+
+/* 게시판 바깥 여백과 카드 */
+.board-page { min-height: 100vh; padding: clamp(22px, 3vw, 42px) 16px; }
+.board-card {
+    max-width: 1080px; margin: 0 auto; padding: 24px 52px 24px;
+    background: linear-gradient(145deg, #fffafd, var(--paper));
+    border: 2px solid #e89ab8; border-radius: 60px;
+    box-shadow: 0 10px 30px #b74d7933, inset 0 0 0 4px #fff9;
+}
+/* 고양이와 왼쪽 제목 영역을 분리하여 버튼을 가리지 않도록 함 */
+.board-header { display: grid; grid-template-columns: minmax(0,1fr) minmax(150px, 29%); align-items: center; gap: 12px; margin-bottom: 10px; }
+.title-area { min-width: 0; }
+.board-page h1 {
+    font-family: 'Jua', '맑은 고딕', sans-serif;
+    font-size: clamp(36px, 4vw, 58px); font-weight: 900;
+    letter-spacing: -1.5px; color: #be386e; margin: 0 0 12px; line-height: 1.2;
+    -webkit-text-stroke: .7px currentColor;
+}
+.title-heart { color: #df7fa4; }
+.small-hearts { color: #e88cae; font-size: .55em; white-space: nowrap; vertical-align: middle; }
+.small-hearts sup { font-size: .68em; }
+.kitty-box { position: relative; min-width: 0; isolation: isolate; align-self: center; }
+.kitty-box img { width: 100%; max-width: 290px; height: auto; display: block; margin: 0 auto; position: relative; z-index: 1; }
+.kitty-box::after { content: ''; position: absolute; left: 11%; right: 8%; bottom: 0; height: 9%; background: #f3bfd477; border-radius: 50%; z-index: 0; }
+.kitty-heart { position: absolute; z-index: 2; color: #e98caf; line-height: 1; pointer-events: none; font-family: Arial, sans-serif; }
+.heart-one { top: 34%; left: -5%; font-size: clamp(20px, 3vw, 40px); transform: rotate(-20deg); }
+.heart-two { top: 66%; left: -1%; font-size: clamp(15px, 2vw, 27px); transform: rotate(17deg); }
+
+/* 위아래 점선과 중앙 리본: 실제 SVG 그림 */
+.ribbon-line { position: relative; height: 34px; display: flex; align-items: center; justify-content: center; margin: 4px 0 8px; }
+.ribbon-line::before { content: ''; width: 100%; border-top: 2px dashed #e9a0bc; }
+.ribbon-line::after { content: ''; position: absolute; width: 76px; height: 48px; background: var(--ribbon) center / contain no-repeat; }
+.welcome-text { font-weight: 700; font-size: clamp(17px, 2vw, 24px); margin: 8px 0 14px; }
+.action-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.action-row form { margin: 0; }
+.pink-btn { min-height: 46px; font-size: clamp(15px, 1.6vw, 20px); padding: 8px 21px; white-space: nowrap; }
+.action-row .pink-btn { min-width: 145px; }
+.action-row .pink-btn span { margin-right: 5px; }
+
+/* 검색 */
+.search-row { display: flex; gap: 12px; align-items: center; margin: 5px 0 16px; flex-wrap: wrap; }
+.search-field { position: relative; flex: 1 1 180px; min-width: 0; }
+.search-field::before { content: ''; position: absolute; left: 19px; top: 15px; width: 12px; height: 12px; border: 2px solid #b795a5; border-radius: 50%; pointer-events: none; }
+.search-field::after { content: ''; position: absolute; left: 31px; top: 29px; width: 8px; height: 2px; background: #b795a5; transform: rotate(45deg); pointer-events: none; }
+.search-field input { width: 100%; height: 46px; padding-left: 46px; font-size: 18px; box-shadow: inset 0 1px 4px #c493a51a; }
+.search-btn { min-width: 112px; }
+.all-link { font-size: 19px; font-weight: 700; white-space: nowrap; padding: 0 6px; }
+.count-text { font-weight: 700; font-size: 21px; margin: 14px 0; }
+
+/* 표: 글번호와 조회는 줄바꿈 금지, 좁은 화면에서만 가로 스크롤 */
+.table-scroll { overflow-x: auto; }
+.board-table { width: 100%; min-width: 530px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.board-table th { color: #84445f; font-size: 19px; font-weight: 700; padding: 10px 5px; white-space: nowrap; background: linear-gradient(#fbd9e7,#f7c9dc); }
+.board-table th:first-child { width: 12%; border-radius: 16px 0 0 16px; }
+.board-table th:nth-child(2) { width: 17%; }
+.board-table th:nth-child(3) { width: 34%; }
+.board-table th:nth-child(4) { width: 28%; }
+.board-table th:last-child { width: 9%; border-radius: 0 16px 16px 0; }
+.board-table td { padding: 8px 5px; text-align: center; font-size: 18px; border-bottom: 1px solid #edc9d8; overflow-wrap: anywhere; }
+.board-table td:nth-child(3) { text-align: left; padding-left: 12px; }
+.board-table td:nth-child(4) { font-size: 15px; }
+.board-table tr:hover td { background: #ffe8f1; }
+.title-link { font-weight: 700; color: #c34377; text-underline-offset: 3px; }
+.page-row { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 18px 0 22px; font-size: 21px; font-weight: 700; }
+.page-left, .page-right { min-width: 65px; text-align: center; }
+.page-center { text-align: center; }
+.footer-line { margin: 0 0 8px; }
+.footer-text { color: #cd608d; font: italic 700 clamp(23px, 3vw, 35px)/1.4 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive; text-align: center; margin: 0; }
+.footer-text span { font: 700 .95em/1 Arial, sans-serif; margin: 0 5px; }
+
+/* 로그인, 회원가입, 글쓰기 등 기존 EJS 화면에도 공통 스타일 적용 */
+body:not(.board-page) { max-width: 760px; margin: 55px auto; padding: 36px; background: var(--paper); border: 2px solid #e89ab8; border-radius: 36px; box-shadow: 0 10px 30px #b74d7933; }
+body:not(.board-page) h1 { color: #be386e; font: 900 36px/1.3 'Jua', '맑은 고딕', sans-serif; border-bottom: 2px dashed #e9a0bc; padding-bottom: 15px; }
+body:not(.board-page) h1::before { content: '♡ '; }
+body:not(.board-page) table { width: 100% !important; border-collapse: collapse; }
+body:not(.board-page) td { padding: 10px 5px; border-bottom: 1px solid #efd4df; overflow-wrap: anywhere; }
+body:not(.board-page):has(form[name="login"]), body:not(.board-page):has(form[name="reg"]) { max-width: 480px; }
+body:not(.board-page)::after { content: '♡ Have a lovely day ♡'; font: 700 26px 'Dancing Script', 'Segoe Script', cursive; color: #cd608d; display: block; text-align: center; padding-top: 18px; margin-top: 24px; border-top: 2px dashed #e9a0bc; }
+
+/* 작은 창과 모바일 */
+@media (max-width: 900px) {
+    .board-card { padding: 24px 28px; border-radius: 38px; }
+    .board-header { grid-template-columns: minmax(0,1fr) minmax(130px, 31%); }
+    .board-page h1 { font-size: 40px; }
+    .action-row .pink-btn { min-width: 0; padding: 8px 13px; }
+    .board-table td { font-size: 15px; }
+    .board-table td:nth-child(4) { font-size: 13px; }
+    .board-table th { font-size: 16px; }
+}
+@media (max-width: 540px) {
+    .board-page { padding: 16px 9px; }
+    .board-card { padding: 20px 14px; border-radius: 27px; }
+    .board-header { grid-template-columns: minmax(0,1fr) 110px; gap: 5px; }
+    .board-page h1 { font-size: 30px; }
+    .small-hearts { display: none; }
+    .kitty-heart { display: none; }
+    .welcome-text { font-size: 15px; }
+    .pink-btn { min-height: 40px; font-size: 14px; }
+    .search-row { gap: 8px; }
+    .search-btn { min-width: 75px; }
+    .all-link { font-size: 15px; }
+    .page-row { font-size: 18px; gap: 8px; }
+    body:not(.board-page) { margin: 20px 10px; padding: 20px; }
+}
+@media (min-width: 1200px) {
+    .board-card {
+        max-width: 1250px;
+        width: 76%;
+    }
+}
+
+/* 로그인, 회원가입, 글쓰기 등 공통 디자인 */
+body:not(.board-page) {
+    position: relative;
+    width: calc(100% - 32px);
+    background: linear-gradient(145deg, #fffafd, #fff5f9);
+    border: 2px solid #e89ab8;
+    border-radius: 36px;
+}
+
+/* 고양이 캐릭터 */
+body:not(.board-page)::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    width: 110px;
+    height: 110px;
+    background: url('/charmmy.png') center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* 진하고 둥근 페이지 제목 */
+body:not(.board-page) h1 {
+    font-family: 'Jua', '맑은 고딕', sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: #be386e;
+    -webkit-text-stroke: 0.6px currentColor;
+    margin: 0 0 20px;
+    min-height: 130px;
+    padding: 10px 115px 43px 0;
+    border: none;
+    background:
+        var(--ribbon) center bottom / 64px 40px no-repeat,
+        repeating-linear-gradient(
+            to right,
+            #e9a0bc 0 7px,
+            transparent 7px 11px
+        ) center calc(100% - 19px) / 100% 2px no-repeat;
+}
+
+/* 입력창 */
+body:not(.board-page) input[type="text"],
+body:not(.board-page) input[type="password"],
+body:not(.board-page) input[type="email"] {
+    width: 100%;
+    min-height: 44px;
+}
+
+/* 표와 입력 항목 */
+body:not(.board-page) td {
+    padding: 12px 6px;
+    font-size: 17px;
+}
+
+/* 하단 리본선과 영어 문구 */
+body:not(.board-page)::after {
+    content: "♡ Have a lovely day ♡";
+    display: block;
+    text-align: center;
+    font-family: 'Dancing Script', 'Segoe Script', cursive;
+    font-style: italic;
+    font-size: 28px;
+    font-weight: 700;
+    color: #cd608d;
+    margin-top: 25px;
+    padding-top: 48px;
+    border: none;
+    background:
+        var(--ribbon) center top / 64px 40px no-repeat,
+        repeating-linear-gradient(
+            to right,
+            #e9a0bc 0 7px,
+            transparent 7px 11px
+        ) center 19px / 100% 2px no-repeat;
+}
+
+/* 작은 화면에서도 고양이가 제목을 가리지 않도록 */
+@media (max-width: 540px) {
+    body:not(.board-page) {
+        margin: 20px auto;
+    }
+
+    body:not(.board-page)::before {
+        width: 80px;
+        height: 80px;
+        right: 18px;
+    }
+
+    body:not(.board-page) h1 {
+        font-size: 30px;
+        padding-right: 85px;
+    }
+}

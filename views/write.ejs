@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글쓰기</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <h1>글쓰기</h1>
@@ -11,7 +12,7 @@
         <table>
             <tr>
                 <td>작성자</td>
-                <td><input type="text" name="userid" placeholder="아이디 입력" required></td>
+                <td><input type="text" name="userid" value="<%= userid %>" readonly required></td>
             </tr>
             <tr>
                 <td>제목</td>
@@ -19,7 +20,7 @@
             </tr>
             <tr>
                 <td>내용</td>
-                <td><textarea name="content" cols="30" rows="10"  required></textarea></td>
+                <td><textarea name="content" cols="30" rows="10" required></textarea></td>
             </tr> 
             <tr>
                 <td colspan="2">
@@ -29,5 +30,6 @@
             </tr>
         </table>
     </form>
+    <a href="/board/list">[목록]</a>
 </body>
 </html>

@@ -40,6 +40,7 @@ router.route('/reg')
 });
 
 // 라우팅 설정
+
 router.route('/login')
 .get((req,res)=>{
     res.render('login');
@@ -54,8 +55,8 @@ router.route('/login')
     const dbConn = require('../db/dbConnect');
     // 사용자 확인
     try{
-        let sql = `select * from user where userid='${userid}' and passwd=password('${passwd}')`;
-        let [rows] = await dbConn.query(sql);
+        let sql = `select * from user where userid=? and passwd=password(?)`;
+        let [rows] = await dbConn.query(sql, [userid, passwd]);
         if( rows.length === 0 ) {
             console.error('로그인 오류');
             return res.render('login_res', {error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.'});
@@ -63,14 +64,16 @@ router.route('/login')
         console.log('사용자 로그인:', userid);
         let name = rows[0].name;
         // 세션에 인증 정보 저장
-        req.session.userid = userid;
+        req.session.userid = rows[0].userid;
         req.session.name = name;
-        return res.render('login_res', {error:false, name: name});
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('쿼리 실행 오류:', err);
         return res.status(400).send('쿼리 실행 오류');
     }
 });
+
+
 
 router.route('/info')
 .get((req,res)=>{
@@ -81,6 +84,17 @@ router.route('/info')
         return res.status(401).send('로그인이 필요합니다.');
     }
     return res.status(200).send(`사용자 정보: ${userid} / (${name})`);
+});
+
+// 로그아웃
+router.route('/logout')
+.post((req,res)=>{
+    req.session.destroy((err)=>{
+        if(err) {
+            return res.status(400).send('로그아웃 오류');
+        }
+        return res.redirect('/users/login');
+    });
 });
 
 module.exports = router;
