@@ -10,7 +10,8 @@ const dbConfig = {
     user: process.env.DBUSER,
     password: process.env.DBPASSWD,
     database: process.env.DATABASE,
-    connectionLimit: 5
+    connectionLimit: 5,
+    dateStrings: true
 };
 
 // 비밀번호 설정 확인
