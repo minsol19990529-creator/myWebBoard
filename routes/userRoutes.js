@@ -17,8 +17,8 @@ router.route('/reg')
     const dbConn = require('../db/dbConnect');
     // 아이디 중복 여부 확인
     try{
-        let sql = `select * from user where userid='${userid}'`;
-        let [rows] = await dbConn.query(sql);
+        let sql = `select * from user where userid=?`;
+        let [rows] = await dbConn.execute(sql, [userid]);
         if( rows.length > 0 ) {
             console.error('중복 아이디');
             return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'});
@@ -29,8 +29,8 @@ router.route('/reg')
     }
     // 사용자 추가
     try{
-        let sql = `insert into user values('${userid}',password('${passwd}'),'${name}','${email}',now())`;
-        let [results] = await dbConn.query(sql);
+        let sql = `insert into user values(?,password(?),?,?,now())`;
+        let [results] = await dbConn.execute(sql, [userid, passwd, name, email]);
         console.log('사용자 등록 성공:', results);
         return res.render('register_res', {error:false, name: name});
     } catch(err) {
@@ -40,7 +40,6 @@ router.route('/reg')
 });
 
 // 라우팅 설정
-
 router.route('/login')
 .get((req,res)=>{
     res.render('login');
@@ -73,8 +72,6 @@ router.route('/login')
     }
 });
 
-
-
 router.route('/info')
 .get((req,res)=>{
     // 세션에서 인증 정보 얻기
@@ -83,7 +80,7 @@ router.route('/info')
     if(!userid || !name) {
         return res.status(401).send('로그인이 필요합니다.');
     }
-    return res.status(200).send(`사용자 정보: ${userid} / (${name})`);
+    return res.status(200).type('text/plain').send(`사용자 정보: ${userid} / (${name})`);
 });
 
 // 로그아웃
