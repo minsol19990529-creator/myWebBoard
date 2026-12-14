@@ -13,6 +13,11 @@ const dbConfig = {
     connectionLimit: 5
 };
 
+// 비밀번호 설정 확인
+if (!dbConfig.password) {
+    throw new Error("DBPASSWD가 설정되지 않았습니다.");
+}
+
 // 데이터베이스 연결 풀 생성
 const pool = mysql.createPool(dbConfig);
 
